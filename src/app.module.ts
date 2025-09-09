@@ -5,12 +5,11 @@ import { UsersModule } from './users/users.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { LeaveModule } from './leave/leave.module';
-
+import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
-    MongooseModule.forRoot(
-      'mongodb+srv://salman:Tr123456@cluster0.yez2ede.mongodb.net/leave-management?retryWrites=true&w=majority&appName=Cluster0',
-    ),
+    ConfigModule.forRoot({ isGlobal: true }),
+    MongooseModule.forRoot(process.env.MONGODB_URI || ''),
     AuthModule,
     UsersModule,
     LeaveModule,
